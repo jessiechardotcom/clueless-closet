@@ -1,0 +1,314 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --bg: transparent;
+  --accent: black;	
+  --spacing: .5rem;
+  --border: 2px solid;
+}
+
+body {
+  display: flex;
+  background-color: var(--bg);
+  color: var(--accent);
+  font-family: sans-serif;
+  font-weight: bold;	
+  justify-content: center;
+  overflow: hidden;
+  height: 100vh;
+}
+
+/* !CLOSET */
+.closetbg {
+  background-image: url("img/leopard.jpg");
+  position: absolute;
+  margin-top: 50px;
+  width: 100%;
+  height: calc(100% - 100px);
+  z-index: -1;
+  overflow: hidden;
+}
+
+.closetview {
+  display: grid;
+  grid-template-rows: 25px 1fr 25px;
+  grid-template-columns: .5fr 1fr .5fr;
+  grid-template-areas:
+    "header header header"
+    "browse outfits about"
+    "footer footer footer";
+  height: calc(100% - 100px); 
+  margin-top: 50px;
+  width: 100vw;
+  font-family: "Chicago";
+  font-weight: normal;
+}
+
+.closetheader {
+  grid-area: header;
+  background-color: black;
+  color: white;
+  width: 100vw;
+  padding-right: var(--spacing);
+  padding-left: var(--spacing);
+}
+
+.closetfooter {
+  grid-area: footer;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-around;
+  background-color: black;
+  color: white;
+  width: 100vw;
+  padding-right: var(--spacing);
+  padding-left: var(--spacing);
+}
+
+.browsebutton {
+  grid-area: browse;
+  justify-self: end;
+  align-self: end;
+}
+
+.browsebutton button {
+  font-family: "Chicago";
+  font-size: 1.2rem;
+  height: 75px;
+  width: 125px;
+  border: 5px;
+  border-style: outset;
+}
+
+.browsebutton button:active {
+  border-style: inset;
+  transform: scale(97%);
+}
+
+.aboutbutton {
+  grid-area: about;
+  align-self: end;
+}
+
+.aboutbutton button {
+  font-family: "Chicago";
+  font-size: 1.2rem;
+  height: 75px;
+  width: 125px;
+  border: 5px;
+  border-style: outset;
+}
+
+.aboutbutton button:active {
+  border-style: inset;
+  transform: scale(97%);
+}
+
+.outfitcolumn {
+  grid-area: outfits;
+  display: grid;
+  grid-template-rows: 1fr 1.5fr .75fr;
+  gap: 0;
+  max-height: calc(100vh - 150px);
+  overflow: hidden;
+  background-color: white;
+}
+
+.topblock {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+}
+
+.bottomblock {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+}
+
+.shoeblock {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+}
+
+.closetitem {
+  font-family: "Chicago";
+  font-size: 12px;
+  text-transform: uppercase;
+  font-weight: normal;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  height: 100%;
+  background-color: white;
+  border-style: inset;
+  border-width: 5px;
+  background-image: none;
+  overflow: hidden;
+  max-height: calc(100% - 40px);
+}
+
+.closetitem img {
+  flex-shrink: 0;
+  width: 100%;
+  height: auto;
+  max-height: 85%; 
+  object-fit: contain;
+  object-position: center top; 
+}
+
+.closetitem b,
+.closetitem i {
+  flex-shrink: 0;
+  text-align: center;
+  padding: 2px;
+}
+
+.closetcontrolbar {
+  display: flex;
+  height: 40px;
+  box-sizing: border-box;
+  background-color: white;
+  border: var(--border);
+  flex-shrink: 0;
+}
+
+.closetcontrolbar button {
+  display: flex;
+  border-style: outset;
+  border-width: 5px;
+  box-sizing: border-box;
+  font-family: "Chicago";
+  font-size: 20px;
+  background-color: grey;
+  justify-content: center;
+  align-items: center;
+}
+
+.closetcontrolbar button:active {
+  border-style: inset;
+  transform: scale(97%);
+}
+
+.triangle {
+  height: 100%;
+  aspect-ratio: 1/2;
+  clip-path: polygon(0 0,100% 50%,0 100%);
+  background: black;
+}
+
+.triangle.back {
+  clip-path: polygon(100% 0,0 50%,100% 100%);
+}
+
+.doubleback {
+  width: 30%;
+  border-width: 5px;
+  border-style: outset;
+  justify-content: center;
+  align-items: center;
+  display: flex;
+  flex-direction: row;
+  gap: 4px;
+}
+
+.doubleback:active {
+  border-style: inset;
+  transform: scale(97%);
+}
+
+.forward {
+  width: 40%;
+  border-width: 5px;
+  border-style: outset;
+  justify-content: center;
+  align-items: center;
+  display: flex;
+  flex-direction: row;
+}
+
+.forward:active {
+  border-style: inset;
+  transform: scale(97%);
+}
+
+.doubleforward {
+  width: 30%;
+  border-width: 5px;
+  border-style: outset;
+  justify-content: center;
+  align-items: center;
+  display: flex;
+  flex-direction: row;
+  gap: 4px;
+}
+
+.doubleforward:active {
+  border-style: inset;
+  transform: scale(97%);
+}
+
+.aboutcloset {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  margin: auto;
+  height: calc(100% - 300px);
+  margin-top: 75px;
+  width: 80vw;
+  min-width: 300px;
+  background-color: white;
+  border: var(--border);
+  z-index: 2;
+  object-fit: cover;
+  padding: var(--spacing);
+  font-size: .7rem;
+  visibility: hidden;
+}
+
+.aboutcloset.show {
+  visibility: visible;
+}
+
+.cluelessbox {
+  width: 100%;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-evenly;
+}
+
+.aboutcloset img {
+  height: 100px;
+  width: auto;
+  max-width: 50%;
+}
+
+/* Mobile adjustments */
+@media screen and (max-width: 768px) {
+  .closetview {
+    grid-template-columns: 0.3fr 1fr 0.3fr;
+  }
+  
+  .browsebutton button,
+  .aboutbutton button {
+    font-size: 1rem;
+    height: 60px;
+    width: 100px;
+  }
+  
+  .aboutcloset {
+    width: 90vw;
+    height: calc(100% - 200px);
+  }
+}
+
